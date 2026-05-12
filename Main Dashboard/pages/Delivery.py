@@ -388,17 +388,6 @@ with row2_col2:
             coloraxis_showscale=False,
             showlegend=False,
             height=500,
-            annotations=[
-                dict(
-                    text="HUB Delays VS Shipment Volume",
-                    xref="paper",
-                    yref="paper",
-                    x=0.5,
-                    y=1.05,
-                    showarrow=False,
-                    font=dict(size=16),
-                    xanchor="center"
-                )
-            ]
+            annotations=[]
         )
         st.plotly_chart(fig4, use_container_width=True)
