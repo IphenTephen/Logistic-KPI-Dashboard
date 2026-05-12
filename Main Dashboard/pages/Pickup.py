@@ -13,9 +13,9 @@ import plotly.graph_objects as go
 import os
 from streamlit_extras.dataframe_explorer import dataframe_explorer
 
-os.chdir(r"C:\Users\Christopher Stephen\Downloads\Global Jet Cargo\揽收")
 
-df = pd.read_csv("keseluruhan.csv", delimiter=";", dayfirst=True) 
+df = pd.read_csv(os.path.join(MAIN_DIR, "keseluruhan.csv"), delimiter=";", dayfirst=True)
+
 
 
 # ----------------------
