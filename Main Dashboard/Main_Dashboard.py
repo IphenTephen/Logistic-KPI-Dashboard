@@ -16,6 +16,10 @@ st.markdown("""
 - 🛵 **Pickup** — Pickup ontime rate, attempt rate, failed pickup reasons
 """)
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+df = pd.read_csv(os.path.join(BASE_DIR, "summary_edited.csv"), delimiter=";", dayfirst=True)
+
 
 # In[ ]:
 
