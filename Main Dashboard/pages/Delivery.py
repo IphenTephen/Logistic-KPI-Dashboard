@@ -22,9 +22,15 @@ st.set_page_config(layout="wide")
 # ----------------------
 # Load data
 # ----------------------
-os.chdir(r"C:\Users\Christopher Stephen\Downloads\Global Jet Cargo\签收\原规划")
-df = pd.read_csv("summary_edited.csv", delimiter=";", dayfirst=True)
- 
+import os
+
+# Get the directory where this script is located
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# Go up one level to Main Dashboard folder
+MAIN_DIR = os.path.dirname(BASE_DIR)
+
+# Load data using relative paths
+df = pd.read_csv(os.path.join(MAIN_DIR, "summary_edited.csv"), delimiter=";", dayfirst=True)
 # ----------------------
 # Date handling (must be before sidebar)
 # ----------------------
@@ -291,20 +297,7 @@ engine = create_engine("sqlite:///my_database.db")
 # Aggregate Chart 3 - Problem Package
 # ----------------------
 with engine.connect() as conn:
-    df_problem = pd.read_sql(text('''
-        SELECT
-            "Tanggal Query",
-            "Nama Agent area",
-            "Jenis 2 paket bermasalah",
-            COUNT("Kode Waybill") AS jumlah
-        FROM "Detail"
-        WHERE "Apakah paket bermasalahnya valid" = '是'
-        GROUP BY
-            "Tanggal Query",
-            "Nama Agent area",
-            "Jenis 2 paket bermasalah"
-        ORDER BY jumlah DESC
-    '''), con=conn)
+    df_problem = pd.read_csv(os.path.join(MAIN_DIR, "problem_summary.csv"))
 
 df_problem.to_csv("problem_summary.csv", index=False)
 print(f"problem_summary.csv saved — {len(df_problem)} rows, {df_problem.memory_usage().sum() / 1024:.1f} KB")
@@ -313,23 +306,7 @@ print(f"problem_summary.csv saved — {len(df_problem)} rows, {df_problem.memory
 # Aggregate Chart 4 - HUB Delay
 # ----------------------
 with engine.connect() as conn:
-    df_hub = pd.read_sql(text('''
-        SELECT
-            "Tanggal Query",
-            "Nama Agent area",
-            REPLACE(
-                "Nama Outlet Gateway untuk Scan Kirim",
-                'GW-',
-                'HUB-'
-            ) AS hub_name,
-            "waktu keberangkatan yang ditentukan",
-            "Waktu keberangkatan sebenarnya"
-        FROM Detail
-        WHERE
-            "Nama Outlet Gateway untuk Scan Kirim" IS NOT NULL
-            AND "waktu keberangkatan yang ditentukan" IS NOT NULL
-            AND "Waktu keberangkatan sebenarnya" IS NOT NULL
-    '''), con=conn)
+    df_hub = pd.read_csv(os.path.join(MAIN_DIR, "hub_summary.csv"))
 
 # Calculate delay
 df_hub["waktu keberangkatan yang ditentukan"] = pd.to_datetime(
