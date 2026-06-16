@@ -63,27 +63,11 @@ Monitors the pickup process from order creation to successful collection.
 
 ---
 
-## 📁 Project Structure
 
-```
-📁 Logistic_Company/
-├── Main Dashboard/
-│   ├── Main_Dashboard.py        ← Landing page
-│   ├── summary_edited.csv       ← Aggregated delivery data
-│   ├── keseluruhan.csv          ← Aggregated pickup data
-│   ├── problem_summary.csv      ← Pre-aggregated problem package data
-│   ├── hub_summary.csv          ← Pre-aggregated HUB delay data
-│   └── pages/
-│       ├── Delivery.py          ← Delivery dashboard page
-│       └── Pickup.py            ← Pickup dashboard page
-└── requirements.txt
-```
 
 ---
 
 ## ⚙️ Data Architecture
-
-The raw data (~5GB SQLite database) was pre-aggregated into lightweight CSV files for deployment:
 
 - `summary_edited.csv` — daily aggregated delivery metrics per outlet
 - `keseluruhan.csv` — daily aggregated pickup metrics per outlet
@@ -125,17 +109,7 @@ streamlit-extras
 openpyxl
 ```
 
----
 
-## ✨ Features
-
-- **Period-over-period KPI comparison** — automatically compares current date range against the equivalent previous period
-- **Dynamic sidebar filters** — filter by agent area, outlet, and date range across all charts simultaneously
-- **Responsive 2×2 chart grid** — clean layout optimized for wide screen monitoring
-- **Pre-aggregated data pipeline** — raw 5GB database pre-processed into lightweight CSVs for fast load times
-- **Two-page navigation** — separate pages for delivery and pickup with consistent filter behavior
-
----
 
 ## 👤 Author
 
