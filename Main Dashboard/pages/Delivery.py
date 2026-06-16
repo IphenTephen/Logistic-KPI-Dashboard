@@ -385,6 +385,7 @@ with row2_col2:
             title_x=0.5,
             title="Gateway Delays VS Shipment Volume",
             xaxis_title="Total Shipments Processed",
+            title_xanchor="center",
             yaxis_title="Average Delay (Minutes)",
             coloraxis_showscale=False,
             showlegend=False,
