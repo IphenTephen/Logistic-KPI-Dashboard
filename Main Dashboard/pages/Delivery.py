@@ -379,8 +379,7 @@ with row2_col2:
             color_continuous_scale="Reds"
         )
         fig4.update_traces(
-            hovertemplate="<b>%{customdata[0]}</b><br>Total Shipments: %{x:,.0f}<br>Avg Delay: %{y:.1f} min<extra></extra>",
-            textposition="middle center"
+            hovertemplate="<b>%{customdata[0]}</b><br>Total Shipments: %{x:,.0f}<br>Avg Delay: %{y:.1f} min<extra></extra>"
         )
         fig4.update_layout(
             title_x=0.5,
