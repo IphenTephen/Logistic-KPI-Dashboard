@@ -383,7 +383,7 @@ with row2_col2:
         )
         fig4.update_layout(
             title_x=0.5,
-            title="Gateway Delays VS Shipment Volume"
+            title="Gateway Delays VS Shipment Volume",
             xaxis_title="Total Shipments Processed",
             yaxis_title="Average Delay (Minutes)",
             coloraxis_showscale=False,
