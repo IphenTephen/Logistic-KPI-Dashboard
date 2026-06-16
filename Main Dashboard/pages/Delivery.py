@@ -367,7 +367,7 @@ with row2_col1:
 
 with row2_col2:
     if len(df_hub_chart) == 0:
-        st.warning("No HUB delay data found for selected filters.")
+        st.warning("No GW delay data found for selected filters.")
     else:
         fig4 = px.scatter(
             df_hub_chart,
@@ -383,6 +383,7 @@ with row2_col2:
         )
         fig4.update_layout(
             title_x=0.5,
+            title="Gateway Delays VS Shipment Volume"
             xaxis_title="Total Shipments Processed",
             yaxis_title="Average Delay (Minutes)",
             coloraxis_showscale=False,
