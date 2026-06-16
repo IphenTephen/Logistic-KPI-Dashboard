@@ -382,14 +382,13 @@ with row2_col2:
             hovertemplate="<b>%{customdata[0]}</b><br>Total Shipments: %{x:,.0f}<br>Avg Delay: %{y:.1f} min<extra></extra>"
         )
         fig4.update_layout(
-            title_x=0.5,
             title="Gateway Delays VS Shipment Volume",
-            xaxis_title="Total Shipments Processed",
+            title_x=0.5,
             title_xanchor="center",
+            xaxis_title="Total Shipments Processed",
             yaxis_title="Average Delay (Minutes)",
             coloraxis_showscale=False,
             showlegend=False,
-            height=500,
-            annotations=[]
+            height=500
         )
         st.plotly_chart(fig4, use_container_width=True)
